@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <link rel="shortcut icon" href="/admin/assets/icons/favicon.png" type="image/x-icon">
+  <link rel="stylesheet" href="/lib/bootstrap/bootstrap.min.css" />
+  <link rel="stylesheet" href="/lib/iconfont/iconfont.css" />
+  <link rel="stylesheet" href="/lib/pagination/pagination.css" />
+  <link rel="stylesheet" href="/admin/assets/css/common.css" />
+  <link rel="stylesheet" href="/admin/assets/css/films.css" />
+
+  <title>影片管理 - 琥珀纪念馆</title>
+</head>
+
+<body>
+  <div class="admin-layout">
+    <!-- Sidebar -->
+    <aside class="admin-sidebar">
+      <div class="sidebar-brand">
+        <div class="brand-icon">P</div>
+        <div class="brand-text">
+          <h3>琥珀纪念馆</h3>
+          <p>Film Admin</p>
+        </div>
+      </div>
+
+      <nav class="sidebar-nav">
+        <a href="/admin/pages/dashboard/index.html" class="nav-item">
+          <i class="iconfont icon-shouye"></i>
+          <span>控制台</span>
+        </a>
+
+        <a href="/admin/pages/films/index.html" class="nav-item active">
+          <i class="iconfont icon-16"></i>
+          <span>影片管理</span>
+        </a>
+
+        <a href="/admin/pages/settings/index.html" class="nav-item">
+          <i class="iconfont icon-shezhi"></i>
+          <span>系统设置</span>
+        </a>
+      </nav>
+    </aside>
+
+    <!-- Main -->
+    <main class="admin-main">
+      <!-- Topbar -->
+      <header class="admin-topbar">
+        <div class="topbar-left">
+          <h1 class="page-title">影片管理</h1>
+          <p class="page-desc">管理影片信息与推荐状态</p>
+        </div>
+
+        <div class="topbar-right">
+          <div class="admin-user">
+            <div class="user-avatar">A</div>
+            <span class="user-name">管理员</span>
+            <button class="btn-logout">退出</button>
+          </div>
+        </div>
+      </header>
+
+      <!-- Content -->
+      <section class="page-content">
+        <div class="panel-card">
+          <!-- Toolbar -->
+          <div class="panel-toolbar">
+            <div class="panel-title">
+              <h3>影片列表</h3>
+              <p>当前影片数据管理</p>
+            </div>
+
+            <div class="toolbar-actions">
+              <input type="text" id="searchTitle" class="form-control form-control-sm" placeholder="搜索影片标题" />
+              <input type="text" id="searchModel" class="form-control form-control-sm" placeholder="搜索演员" />
+
+              <select id="filterType" class="form-select form-select-sm">
+                <option value="">全部标签</option>
+              </select>
+
+              <select id="filterRecommend" class="form-select form-select-sm">
+                <option value="">推荐状态</option>
+                <option value="true">推荐</option>
+                <option value="false">未推荐</option>
+              </select>
+
+              <button class="btn-primary-action" id="btnAdd">
+                <i class="iconfont icon-add"></i>
+                <span>新增影片</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Table -->
+          <div class="table-wrap">
+            <table class="table admin-table align-middle">
+              <thead>
+                <tr>
+                  <th width="100">封面</th>
+                  <th>标题</th>
+                  <th>演员</th>
+                  <th>分类</th>
+                  <th>标签</th>
+                  <th>推荐</th>
+                  <th>日期</th>
+                  <th class="text-end">操作</th>
+                </tr>
+              </thead>
+              <tbody class="art-list">
+                <!-- JS Render -->
+              </tbody>
+            </table>
+          </div>
+
+          <!-- Pagination -->
+          <div class="pagination-wrap">
+            <div class="pagination"></div>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- Modal -->
+  <div class="modal fade" id="dataModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-lg modal-dialog-centered">
+      <div class="modal-content custom-modal">
+        <div class="modal-header">
+          <h5 class="modal-title" id="modalTitle">编辑影片</h5>
+          <button type="button" class="btn-close shadow-none" id="btnClose"></button>
+        </div>
+
+        <div class="modal-body p-4">
+          <form id="dataForm">
+            <input type="hidden" id="editId" name="editId" />
+            <input type="hidden" id="oldCover" name="oldCover" />
+            <input type="hidden" id="oldVideo" name="oldVideo" />
+            <input type="hidden" id="oldImages" name="oldImages" />
+
+            <div class="row g-3">
+              <div class="col-md-6">
+                <label class="form-label">影片标题</label>
+                <input type="text" class="form-control" id="title" name="title" required />
+              </div>
+
+              <div class="col-md-6">
+                <label class="form-label">演员</label>
+                <input type="text" class="form-control" id="modelName" name="modelName" required />
+              </div>
+
+              <div class="col-md-6">
+                <label class="form-label">封面图片</label>
+                <input type="file" class="form-control" id="coverFile" name="cover" accept="image/*" />
+              </div>
+
+              <div class="col-md-6">
+                <label class="form-label">视频文件</label>
+                <input type="file" class="form-control" id="videoFiles" name="videos" multiple accept="video/*" />
+              </div>
+
+              <div class="col-md-4">
+                <label class="form-label">影片分类</label>
+                <div id="typeGroup" class="type-group"></div>
+              </div>
+
+              <div class="col-md-8">
+                <label class="form-label">标签 (逗号分隔)</label>
+                <input type="text" class="form-control" id="tags" name="tags" placeholder="剧情, 高清, 推荐" />
+              </div>
+
+              <div class="col-md-12">
+                <label class="form-label">影片简介</label>
+                <textarea class="form-control" id="desc" name="desc" rows="2"></textarea>
+              </div>
+
+              <div class="col-md-12">
+                <label class="form-label">剧照图集 (支持多选)</label>
+                <input type="file" class="form-control" id="imageFiles" name="stills" multiple accept="image/*" />
+              </div>
+
+              <div class="col-md-6">
+                <label class="form-label">发布日期</label>
+                <input type="date" class="form-control" id="createTime" name="createTime" />
+              </div>
+
+              <div class="col-md-6 d-flex align-items-end">
+                <div class="form-check mb-2">
+                  <input class="form-check-input" type="checkbox" id="isRecommend" name="isRecommend" />
+                  <label class="form-check-label" for="isRecommend">在首页推荐</label>
+                </div>
+              </div>
+            </div>
+          </form>
+        </div>
+
+        <div class="modal-footer">
+          <button type="button" class="btn btn-outline-secondary" id="btnCancel">取消</button>
+          <button type="button" class="btn btn-dark" id="btnSave">保存</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="alert info-box"></div>
+
+  <script src="/lib/bootstrap/bootstrap.min.js"></script>
+  <script src="/lib/axios/axios.min.js"></script>
+  <script src="/lib/pagination/pagination.js"></script>
+  <script src="/lib/alert.js"></script>
+
+  <script src="/admin/utils/auth.js"></script>
+  <script src="/admin/utils/request.js"></script>
+  <script src="/admin/utils/common.js"></script>
+  <script src="/admin/assets/js/films.js"></script>
+</body>
+
+</html>

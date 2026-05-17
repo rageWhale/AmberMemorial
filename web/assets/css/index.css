@@ -1,0 +1,295 @@
+/* =========================
+   全局样式
+========================= */
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  padding: 0;
+  background-color: #f8f9fa;
+  /* 浅灰色背景让白色卡片更突出 */
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+}
+
+/* =========================
+   Banner
+========================= */
+.banner {
+  height: auto;
+  margin-top: 5px;
+}
+
+.banner .warpper {
+  position: relative;
+  width: 80%;
+  aspect-ratio: 16 / 5;
+  min-height: 220px;
+  max-height: 420px;
+  overflow: hidden;
+  margin: 0 auto;
+}
+
+.banner .bannerBox,
+.banner .bannerPic,
+.banner .bannerPic li,
+.banner .bannerPic img {
+  width: 100%;
+  height: 100%;
+}
+
+.banner .bannerPic {
+  display: flex;
+  transition: transform 0.5s ease;
+  padding: 0;
+  margin: 0;
+  list-style: none;
+}
+
+.banner .bannerPic li {
+  flex: 0 0 100%;
+}
+
+.banner .bannerPic img {
+  display: block;
+  object-fit: cover;
+}
+
+.banner .bannerDots {
+  position: absolute;
+  right: 12px;
+  bottom: 12px;
+  height: auto;
+}
+
+.banner .bannerDots ol {
+  display: flex;
+  justify-content: center;
+  gap: 8px;
+  list-style: none;
+}
+
+.banner .bannerDots ol li {
+  width: 14px;
+  height: 14px;
+  background-color: rgba(255, 228, 196, 0.8);
+  border-radius: 50%;
+  cursor: pointer;
+}
+
+.banner .bannerDots .bDactive1 {
+  background-color: lightsalmon;
+}
+
+/* =========================
+   Recommend & Daily (通用布局)
+========================= */
+.recommend,
+.dailyR {
+  background-color: transparent;
+  padding: 20px 0;
+}
+
+.warpper {
+  width: 80%;
+  margin: 0 auto;
+}
+
+/* 标题区 */
+.warpper .title {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+  min-height: 50px;
+  margin: 10px 5px 20px;
+}
+
+.warpper .title .left {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: 8px;
+}
+
+.warpper .title .left span:nth-of-type(1) {
+  font-size: 24px;
+  font-weight: bold;
+  color: #222;
+}
+
+.warpper .title .left span:nth-of-type(2) {
+  font-size: 14px;
+  color: #999;
+  margin-bottom: 3px;
+}
+
+.warpper .title .right a {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 14px;
+  font-weight: 500;
+  color: #666;
+  text-decoration: none;
+  transition: color 0.3s;
+}
+
+.warpper .title .right a:hover {
+  color: lightsalmon;
+}
+
+/* =========================
+   影片卡片列表核心样式
+========================= */
+.warpper .text {
+  margin: 0 5px;
+}
+
+.warpper .text ul {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 20px;
+  padding: 0;
+  list-style: none;
+}
+
+/* 单个卡片容器 */
+.warpper .text ul li {
+  background-color: #fff;
+  border-radius: 4px;
+  overflow: hidden;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+  transition: transform 0.3s cubic-bezier(0.25, 0.46, 0.45, 0.94),
+    box-shadow 0.3s ease;
+}
+
+/* 悬停效果：卡片上浮 */
+.warpper .text ul li:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 12px 24px rgba(0, 0, 0, 0.15);
+}
+
+.warpper .text ul li a {
+  display: block;
+  text-decoration: none;
+  color: inherit;
+}
+
+/* 图片区域 */
+.warpper .text ul li .img-box {
+  width: 100%;
+  aspect-ratio: 2 / 3;
+  /* 电影海报黄金比例 */
+  overflow: hidden;
+  position: relative;
+}
+
+.warpper .text ul li img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.5s ease;
+}
+
+/* 悬停效果：图片放大 */
+.warpper .text ul li:hover img {
+  transform: scale(1.1);
+}
+
+/* 文字描述区 */
+.warpper .text ul li .description {
+  padding: 12px 15px;
+  background-color: #fff;
+}
+
+/* 标签信息 (film-info) */
+.warpper .text ul li .film-info {
+  font-size: 12px;
+  color: lightsalmon;
+  font-weight: 500;
+  margin-bottom: 6px;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+/* 影片标题 (film-title) */
+.warpper .text ul li .film-title {
+  font-size: 16px;
+  line-height: 1.4;
+  font-weight: 600;
+  color: #333;
+  margin: 0;
+  /* 多行省略：最多显示两行 */
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  height: 2.8em;
+}
+
+/* 针对特定模块的微调 */
+.dailyR .warpper .text ul li {
+  border-bottom: 4px solid lightsalmon;
+}
+
+/* =========================
+   响应式适配
+========================= */
+@media (max-width: 1200px) {
+
+  .banner .warpper,
+  .warpper {
+    width: 92%;
+  }
+
+  .banner .warpper {
+    aspect-ratio: 16 / 6;
+  }
+
+  .warpper .text ul {
+    grid-template-columns: repeat(3, 1fr);
+    gap: 16px;
+  }
+}
+
+@media (max-width: 992px) {
+
+  .banner .warpper,
+  .warpper {
+    width: 94%;
+  }
+
+  .banner .warpper {
+    aspect-ratio: 16 / 7;
+    min-height: 180px;
+  }
+
+  .warpper .title .left span:nth-of-type(1) {
+    font-size: 20px;
+  }
+
+  .warpper .text ul {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 12px;
+  }
+}
+
+@media (max-width: 480px) {
+  .warpper .text ul {
+    grid-template-columns: repeat(2, 1fr);
+    /* 手机端依然保持2列，但可以调小间距 */
+    gap: 10px;
+  }
+
+  .warpper .text ul li .description {
+    padding: 8px;
+  }
+
+  .warpper .text ul li .film-title {
+    font-size: 14px;
+  }
+}

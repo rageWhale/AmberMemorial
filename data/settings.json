@@ -1,0 +1,23 @@
+{
+  "limit": {
+    "recommendLimit": 8,
+    "libraryLimit": 6
+  },
+  "category": {
+    "type": [],
+    "tag": {
+      "全部": [
+        "热血",
+        "剧情"
+      ]
+    }
+  },
+  "account": {
+    "username": "admin",
+    "password": "0"
+  },
+  "system": {
+    "version": "1.0.0",
+    "lastUpdate": "2026-05-13"
+  }
+}

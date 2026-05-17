@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="琥珀纪念馆 - 搜索结果" />
+  <meta name="keywords" content="电影搜索、影片检索、影视标签搜索" />
+  <title>搜索结果 - 琥珀纪念馆</title>
+
+  <!-- favicon -->
+  <link rel="shortcut icon" href="/web/assets/icons/favicon.png" type="image/x-icon" />
+
+  <!-- iconfont -->
+  <link rel="stylesheet" href="/lib/iconfont/iconfont.css" />
+  <link rel="stylesheet" href="/lib/pagination/pagination.css" />
+
+  <!-- css -->
+  <link rel="stylesheet" href="/web/assets/css/base.css" />
+  <link rel="stylesheet" href="/web/assets/css/common.css" />
+  <link rel="stylesheet" href="/web/assets/css/search.css" />
+</head>
+
+<body>
+
+  <!-- 警告框 -->
+  <div class="alert info-box"></div>
+
+  <!-- 顶部快捷栏 -->
+  <div class="shortcut">
+    <div class="warpper">
+
+      <ul>
+
+        <li>
+          <a href="/admin/pages/login/index.html">
+            管理
+          </a>
+        </li>
+
+        <li>
+          <a href="javascript:void(0)" style="color:pink;font-weight:bold;">
+            RageWhale
+            <span class="iconfont icon-hot"></span>
+          </a>
+        </li>
+
+      </ul>
+
+    </div>
+  </div>
+
+  <!-- 头部 -->
+  <div class="head">
+
+    <div class="warpper">
+
+      <!-- logo -->
+      <div class="logo">
+
+        <a href="/web/pages/index/index.html">
+
+          <img src="/web/assets/images/logo.png" alt="logo" />
+
+        </a>
+
+      </div>
+
+      <!-- nav -->
+      <div class="nav">
+
+        <ul>
+
+          <li>
+            <a href="/web/pages/index/index.html">
+              首页
+            </a>
+          </li>
+
+          <li>
+            <a href="/web/pages/library/index.html">
+              影片库
+            </a>
+          </li>
+
+        </ul>
+
+      </div>
+
+      <!-- search -->
+      <div class="search">
+
+        <a class="iconfont icon-search" href="javascript:void(0)"></a>
+
+        <input type="text" placeholder="搜索电影 / 标签" />
+
+      </div>
+
+    </div>
+
+  </div>
+
+  <!-- 页面主体 -->
+  <div class="library-page">
+
+    <div class="warpper">
+
+      <main class="right-content" style="width: 100%;">
+
+        <!-- 顶部信息栏 -->
+        <div class="filter-bar">
+
+          <div class="tabs">
+
+            <ul class="tab-list">
+
+              <li class="active">
+
+                <a href="javascript:void(0)" id="result-count">
+                  正在搜索...
+                </a>
+
+              </li>
+
+            </ul>
+
+          </div>
+
+        </div>
+
+        <!-- 影片列表 -->
+        <section class="film-list">
+
+          <!-- JS动态渲染 -->
+
+        </section>
+
+        <!-- 分页 -->
+        <div class="pagination">
+
+          <!-- JS动态渲染 -->
+
+        </div>
+
+      </main>
+
+    </div>
+
+  </div>
+
+  <!-- 底部 -->
+  <div class="footer">
+
+    <div class="menu">
+
+      <div class="left">
+
+        <dl>
+
+          <dt>
+            关于馆藏
+          </dt>
+
+          <dd>
+            <a href="javascript:void(0)">
+              免责声明
+            </a>
+          </dd>
+
+          <dd>
+            <a href="javascript:void(0)">
+              收录申请
+            </a>
+          </dd>
+
+        </dl>
+
+        <dl>
+
+          <dt>
+            联系我们
+          </dt>
+
+          <dd>
+            <a href="javascript:void(0)">
+              邮箱：contact@suoweiyiren.com
+            </a>
+          </dd>
+
+          <dd>
+
+            <a href="javascript:void(0)">
+              分享影库
+            </a>
+
+            <span class="iconfont icon-a-fenxiang2"></span>
+
+          </dd>
+
+        </dl>
+
+      </div>
+
+      <div class="right">
+
+        <div class="pic">
+
+          <img src="/web/assets/images/image4.png" alt="移动客户端" />
+
+          <p>
+            移动客户端
+          </p>
+
+        </div>
+
+        <div class="pic">
+
+          <img src="/web/assets/images/image5.png" alt="官方公众号" />
+
+          <p>
+            官方公众号
+          </p>
+
+        </div>
+
+      </div>
+
+    </div>
+
+    <div class="copyright">
+
+      <p>
+        © 2026 琥珀纪念馆 版权所有 粤ICP备88888888号-1
+      </p>
+
+    </div>
+
+  </div>
+
+  <!-- js -->
+  <script src="/web/utils/request.js"></script>
+
+  <script src="/lib/alert.js"></script>
+
+  <script src="/web/assets/js/common.js"></script>
+
+  <!-- 分页器 -->
+  <script src="/lib/pagination/pagination.js"></script>
+
+  <!-- 当前页面脚本 -->
+  <script src="/web/assets/js/search.js"></script>
+
+</body>
+
+</html>

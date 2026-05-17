@@ -1,0 +1,249 @@
+/* ===================================================
+   影片管理 films.css
+   仅负责页面级样式 + 表格优化
+=================================================== */
+
+/* =========================
+   Table Layout Fix & Scroll
+========================= */
+.table-wrap {
+  width: 100%;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  /* 支持移动端流畅拖拽 */
+}
+
+/* 美化横向滚动条，明确提示用户可滑动 */
+.table-wrap::-webkit-scrollbar {
+  height: 8px;
+}
+
+.table-wrap::-webkit-scrollbar-thumb {
+  background-color: #cbd5e1;
+  border-radius: 10px;
+}
+
+.table-wrap::-webkit-scrollbar-track {
+  background-color: #f1f5f9;
+}
+
+.admin-table {
+  width: 100%;
+  min-width: 980px;
+  /* ⭐关键：稳定列宽，触发横向滚动 */
+  margin: 0;
+  table-layout: fixed;
+}
+
+/* 表头 */
+.admin-table thead th {
+  background: #f8fafc;
+  font-size: 12px;
+  color: #64748b;
+  text-transform: uppercase;
+  padding: 14px 16px;
+  border-bottom: 1px solid #e2e8f0;
+  white-space: nowrap;
+}
+
+/* 单元格 */
+.admin-table td {
+  padding: 14px 16px;
+  font-size: 14px;
+  border-bottom: 1px solid #f1f5f9;
+  vertical-align: middle;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* =========================
+   ⭐ 列宽控制（核心优化）
+========================= */
+
+/* 封面 */
+.art-list td:nth-child(1) {
+  width: 80px;
+}
+
+/* 标题 */
+.art-list td:nth-child(2) {
+  min-width: 180px;
+}
+
+/* 演员（重点压缩） */
+.art-list td:nth-child(3) {
+  width: 140px;
+  max-width: 140px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* 分类 */
+.art-list td:nth-child(4) {
+  width: 110px;
+  white-space: nowrap;
+}
+
+/* 标签列优化（防撑爆，已合并去重） */
+.art-list td:nth-child(5) {
+  max-width: 220px;
+  white-space: normal !important;
+  line-height: 1.8;
+}
+
+.art-list td:nth-child(5) span,
+.art-list td:nth-child(5) .tag-badge,
+.art-list td:nth-child(5) .badge {
+  display: inline-block;
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  margin: 2px 4px 2px 0;
+  padding: 3px 8px;
+  font-size: 10px;
+  border-radius: 999px;
+  background: #f1f5f9;
+  color: #475569;
+  line-height: 1.2;
+  white-space: nowrap;
+  vertical-align: middle;
+}
+
+/* 推荐 */
+.art-list td:nth-child(6) {
+  width: 120px;
+  white-space: nowrap;
+}
+
+/* 日期 */
+.art-list td:nth-child(7) {
+  width: 120px;
+  white-space: nowrap;
+}
+
+/* 操作 */
+.art-list td:nth-child(8),
+.admin-table td:last-child {
+  width: 160px;
+  min-width: 160px;
+  white-space: nowrap;
+  overflow: visible;
+  text-overflow: clip;
+}
+
+/* =========================
+   封面图
+========================= */
+.art-list td img {
+  width: 50px;
+  height: 70px;
+  object-fit: cover;
+  border-radius: 6px;
+  background: #eee;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.08);
+  transition: 0.2s;
+}
+
+.art-list td img:hover {
+  transform: scale(1.05);
+}
+
+/* =========================
+   字体 & 状态 & Badge
+========================= */
+.fw-bold {
+  font-size: 14px;
+  font-weight: 600 !important;
+  color: #0f172a;
+  line-height: 1.4;
+}
+
+.text-muted.small,
+small.text-muted {
+  font-size: 12px;
+  color: #94a3b8 !important;
+}
+
+.badge {
+  font-size: 12px;
+  padding: 5px 10px;
+  border-radius: 999px;
+  background: #f1f5f9 !important;
+  color: #475569 !important;
+}
+
+.text-warning {
+  color: #f59e0b !important;
+  font-weight: 600;
+}
+
+.text-muted {
+  color: #94a3b8 !important;
+}
+
+/* =========================
+   操作按钮 & 行 Hover
+========================= */
+.art-list .btn {
+  border-radius: 6px;
+  font-size: 12px;
+  padding: 5px 10px;
+  transition: 0.2s;
+  white-space: nowrap;
+  display: inline-block;
+  flex-shrink: 0;
+}
+
+.art-list .btn:hover {
+  transform: translateY(-1px);
+}
+
+.del-btn {
+  margin-left: 6px;
+}
+
+.art-list tr:hover {
+  background: #f8fafc;
+}
+
+/* =========================
+   分页器优化
+========================= */
+.pagination-wrap {
+  padding: 16px 20px;
+  border-top: 1px solid var(--border-color);
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+}
+
+.pagination {
+  display: flex;
+  justify-content: flex-end;
+  width: auto;
+  margin: 0;
+}
+
+/* =========================
+   响应式微调
+========================= */
+@media (max-width: 991px) {
+  .admin-table {
+    min-width: 900px;
+  }
+
+  .art-list td:nth-child(3) {
+    width: 120px;
+  }
+}
+
+@media (max-width: 767px) {
+  .admin-table {
+    min-width: 850px;
+  }
+
+  .art-list td:nth-child(2) {
+    min-width: 140px;
+  }
+}

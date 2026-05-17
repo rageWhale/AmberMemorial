@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <link rel="shortcut icon" href="/admin/assets/icons/favicon.png" type="image/x-icon">
+  <link rel="stylesheet" href="/lib/bootstrap/bootstrap.min.css" />
+  <link rel="stylesheet" href="/lib/iconfont/iconfont.css" />
+  <link rel="stylesheet" href="/admin/assets/css/common.css" />
+  <link rel="stylesheet" href="/admin/assets/css/dashboard.css" />
+
+  <title>控制台 - 琥珀纪念馆</title>
+</head>
+
+<body>
+  <div class="admin-layout">
+    <!-- Sidebar (侧边栏) -->
+    <aside class="admin-sidebar">
+      <div class="sidebar-brand">
+        <div class="brand-icon">P</div>
+        <div class="brand-text">
+          <h3>琥珀纪念馆</h3>
+          <p>Film Admin</p>
+        </div>
+      </div>
+
+      <nav class="sidebar-nav">
+        <a href="/admin/pages/dashboard/index.html" class="nav-item active">
+          <i class="iconfont icon-shouye"></i>
+          <span>控制台</span>
+        </a>
+
+        <a href="/admin/pages/films/index.html" class="nav-item">
+          <i class="iconfont icon-16"></i>
+          <span>影片管理</span>
+        </a>
+
+        <a href="/admin/pages/settings/index.html" class="nav-item">
+          <i class="iconfont icon-shezhi"></i>
+          <span>系统设置</span>
+        </a>
+      </nav>
+    </aside>
+
+    <!-- Main (主内容区) -->
+    <main class="admin-main">
+      <!-- Topbar (顶栏) -->
+      <header class="admin-topbar">
+        <div class="topbar-left">
+          <h1 class="page-title">控制台</h1>
+          <p class="page-desc">欢迎回来，这是您的数据概览</p>
+        </div>
+
+        <div class="topbar-right">
+          <div class="admin-user">
+            <div class="user-avatar">A</div>
+            <span class="user-name">管理员</span>
+            <button class="btn-logout">退出</button>
+          </div>
+        </div>
+      </header>
+
+      <!-- Content (仪表盘内容) -->
+      <section class="page-content">
+
+        <!-- 1. 顶部统计卡片 -->
+        <div class="row g-4 mb-4">
+          <div class="col-md-3">
+            <div class="stat-card">
+              <div class="stat-icon bg-soft-primary">
+                <i class="iconfont icon-16"></i>
+              </div>
+              <div class="stat-info">
+                <p class="stat-label">总影片数</p>
+                <h3 class="stat-value" id="totalNum">0</h3>
+              </div>
+            </div>
+          </div>
+
+          <div class="col-md-3">
+            <div class="stat-card">
+              <div class="stat-icon bg-soft-success">
+                <i class="iconfont icon-shouye"></i>
+              </div>
+              <div class="stat-info">
+                <p class="stat-label">推荐精选</p>
+                <h3 class="stat-value" id="recNum">0</h3>
+              </div>
+            </div>
+          </div>
+
+          <div class="col-md-3">
+            <div class="stat-card">
+              <div class="stat-icon bg-soft-warning">
+                <i class="iconfont icon-shezhi"></i>
+              </div>
+              <div class="stat-info">
+                <p class="stat-label">标签</p>
+                <h3 class="stat-value" id="tagNum">0</h3>
+              </div>
+            </div>
+          </div>
+
+          <div class="col-md-3">
+            <div class="stat-card">
+              <div class="stat-icon bg-soft-info">
+                <i class="iconfont icon-shouye"></i>
+              </div>
+              <div class="stat-info">
+                <p class="stat-label">存储占用</p>
+                <h3 class="stat-value" id="storageNum">-- MB</h3>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 2. 图表与最近动态 -->
+        <div class="row g-4">
+          <div class="col-lg-8">
+            <div class="panel-card" style="height: 100%;">
+              <div class="panel-toolbar">
+                <div class="panel-title">
+                  <h3>内容分布统计</h3>
+                  <p>影片分类比例图</p>
+                </div>
+              </div>
+
+              <div class="panel-body p-4">
+                <div class="chart-wrapper" style="position: relative; height:300px;">
+                  <canvas id="categoryChart"></canvas>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="col-lg-4">
+            <div class="panel-card" style="height: 100%;">
+              <div class="panel-toolbar">
+                <div class="panel-title">
+                  <h3>最近上传</h3>
+                </div>
+
+                <a href="/admin/pages/films/index.html" class="text-accent"
+                  style="font-size: 12px; color: var(--accent-color);">
+                  查看全部
+                </a>
+              </div>
+
+              <div class="panel-body p-0">
+                <ul class="activity-list" id="recentList">
+                  <li class="activity-item">
+                    <div class="activity-content">
+                      <p class="text-muted text-center py-4">正在获取最新动态...</p>
+                    </div>
+                  </li>
+                </ul>
+              </div>
+            </div>
+          </div>
+
+        </div>
+
+      </section>
+    </main>
+  </div>
+
+  <!-- 提示框 (通知组件) -->
+  <div class="alert info-box"></div>
+
+  <script src="/lib/bootstrap/bootstrap.min.js"></script>
+  <script src="/lib/axios/axios.min.js"></script>
+  <script src="/lib/chart/chart.umd.js"></script>
+  <script src="/lib/alert.js"></script>
+
+  <script src="/admin/utils/auth.js"></script>
+  <script src="/admin/utils/request.js"></script>
+  <script src="/admin/utils/common.js"></script>
+  <script src="/admin/assets/js/dashboard.js"></script>
+</body>
+
+</html>

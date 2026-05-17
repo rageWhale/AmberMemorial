@@ -1,0 +1,19 @@
+# 依赖包（必须忽略）
+node_modules/
+
+# 上传的文件（图片/视频/资源）
+storage/
+
+# JSON本地数据库（如果你不想同步数据）
+
+
+# 环境变量（敏感信息）
+.env
+
+# 日志文件
+logs/
+*.log
+
+# 系统文件（Windows/Mac）
+.DS_Store
+Thumbs.db

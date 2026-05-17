@@ -1,0 +1,375 @@
+/* 1. 页面整体与卡片布局 */
+.album-detail {
+  position: relative;
+  overflow: hidden;
+  padding: 42px 0 56px;
+  background: #f6f7f9;
+}
+
+.album-detail::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(circle at top left, rgba(0, 0, 0, 0.03), transparent 40%),
+    radial-gradient(circle at bottom right, rgba(0, 0, 0, 0.02), transparent 45%);
+  pointer-events: none;
+}
+
+/* 统一卡片样式 */
+.top,
+.video-box,
+.preview {
+  position: relative;
+  z-index: 1;
+  background: #fff;
+  border: 1px solid #ececec;
+  border-radius: 10px;
+  padding: 26px;
+  margin-bottom: 28px;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.04);
+}
+
+/* 2. 公共组件 (标题 & 按钮) */
+.video-box h3,
+.preview h3 {
+  font-size: 22px;
+  font-weight: 700;
+  margin-bottom: 22px;
+  color: #222;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.video-box h3::before,
+.preview h3::before {
+  content: "";
+  width: 5px;
+  height: 18px;
+  border-radius: 999px;
+  background: #ff8fab;
+}
+
+.btn-model {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 42px;
+  padding: 0 22px;
+  border-radius: 999px;
+  margin-bottom: 18px;
+  font-size: 13px;
+  font-weight: 600;
+  color: #fff;
+  text-decoration: none;
+  background: #ff8fab;
+  transition: 0.25s ease;
+}
+
+.btn-model:hover {
+  transform: translateY(-2px);
+  background: #ff7698;
+}
+
+/* 3. 顶部信息区 */
+.top {
+  display: flex;
+  gap: 30px;
+  align-items: flex-start;
+}
+
+.cover {
+  width: 260px;
+  aspect-ratio: 2 / 3;
+  flex-shrink: 0;
+  border-radius: 6px;
+  overflow: hidden;
+  background: #eee;
+}
+
+.cover img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.4s ease;
+}
+
+.cover:hover img {
+  transform: scale(1.04);
+}
+
+.info {
+  flex: 1;
+  min-width: 0;
+}
+
+.info h2 {
+  font-size: 34px;
+  font-weight: 800;
+  margin-bottom: 18px;
+  color: #111;
+}
+
+.tags-box {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 18px;
+}
+
+.tag-item {
+  padding: 6px 14px;
+  font-size: 12px;
+  border-radius: 999px;
+  color: #666;
+  background: #f3f4f6;
+  border: 1px solid #e8e8e8;
+}
+
+.desc-text {
+  padding: 18px 20px;
+  border-radius: 14px;
+  font-size: 14px;
+  line-height: 1.8;
+  color: #555;
+  background: #fafafa;
+  border: 1px solid #eee;
+  margin-bottom: 20px;
+}
+
+/* 4. 视频区域 */
+.video-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+  gap: 22px;
+}
+
+/* 单视频模式 */
+.video-list.single-video {
+  display: block;
+}
+
+.video-list.single-video .video-item {
+  max-width: 100%;
+}
+
+.video-list.single-video .video {
+  aspect-ratio: 16 / 9;
+}
+
+.video-item {
+  overflow: hidden;
+  border-radius: 16px;
+  background: #fff;
+  border: 1px solid #ececec;
+  transition: all 0.25s ease;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.05);
+}
+
+.video-item:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.08);
+}
+
+.video-title {
+  padding: 14px 16px;
+  margin: 0;
+  font-size: 14px;
+  font-weight: 700;
+  color: #222;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  border-bottom: 1px solid #f2f2f2;
+  background: #fafafa;
+}
+
+.video-title::before {
+  content: "";
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #ff8fab;
+  flex-shrink: 0;
+}
+
+.video {
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  background: #000;
+}
+
+.video video {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+/* 5. 剧照瀑布流 */
+.preview .waterfall-list {
+  column-count: 4;
+  column-gap: 16px;
+  list-style: none;
+}
+
+.preview .waterfall-item {
+  break-inside: avoid;
+  margin-bottom: 16px;
+  border-radius: 14px;
+  overflow: hidden;
+  background: #f0f0f0;
+  transition: all 0.25s ease;
+  cursor: pointer;
+}
+
+.preview .waterfall-item:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 10px 22px rgba(0, 0, 0, 0.08);
+}
+
+.preview .waterfall-item img {
+  width: 100%;
+  display: block;
+}
+
+/* 6. 图片查看器 */
+.img-viewer-mask {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: rgba(0, 0, 0, 0.45);
+}
+
+.img-viewer {
+  position: relative;
+  width: min(900px, 90vw);
+  height: min(80vh, 720px);
+  background: #fff;
+  border-radius: 16px;
+  display: flex;
+  padding: 20px;
+  overflow: hidden;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.25);
+}
+
+.img-viewer-img {
+  max-width: 100%;
+  max-height: 100%;
+  object-fit: contain;
+  margin: auto;
+}
+
+/* 查看器控制按钮 */
+.img-prev,
+.img-next,
+.img-close {
+  position: absolute;
+  width: 38px;
+  height: 38px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  border-radius: 50%;
+  background: #fff;
+  cursor: pointer;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+  z-index: 20;
+  transition: 0.2s ease;
+}
+
+.img-prev:hover,
+.img-next:hover,
+.img-close:hover {
+  transform: scale(1.08);
+}
+
+.img-close i {
+  pointer-events: none;
+}
+
+.img-prev {
+  left: 10px;
+  top: 50%;
+  transform: translateY(-50%);
+}
+
+.img-prev:hover {
+  transform: translateY(-50%) scale(1.08);
+}
+
+.img-next {
+  right: 10px;
+  top: 50%;
+  transform: translateY(-50%);
+}
+
+.img-next:hover {
+  transform: translateY(-50%) scale(1.08);
+}
+
+.img-close {
+  top: 10px;
+  right: 10px;
+}
+
+/* 状态控制 */
+.hidden {
+  display: none !important;
+}
+
+/* 7. 响应式适配 */
+@media (max-width: 1024px) {
+  .preview .waterfall-list {
+    column-count: 3;
+  }
+
+  .video-list {
+    grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  }
+}
+
+@media (max-width: 768px) {
+  .top {
+    flex-direction: column;
+  }
+
+  .cover {
+    width: 100%;
+    max-width: 320px;
+  }
+
+  .preview .waterfall-list {
+    column-count: 2;
+  }
+
+  .video-list {
+    grid-template-columns: 1fr;
+  }
+
+  .info h2 {
+    font-size: 26px;
+  }
+}
+
+@media (max-width: 480px) {
+  .preview .waterfall-list {
+    column-count: 1;
+  }
+
+  .top,
+  .video-box,
+  .preview {
+    padding: 18px;
+  }
+
+  .video-title {
+    font-size: 13px;
+    padding: 12px 14px;
+  }
+}

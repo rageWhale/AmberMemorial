@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <link rel="shortcut icon" href="/admin/assets/icons/favicon.png" type="image/x-icon">
+
+  <link rel="stylesheet" href="/lib/bootstrap/bootstrap.min.css" />
+  <link rel="stylesheet" href="/lib/iconfont/iconfont.css" />
+  <link rel="stylesheet" href="/admin/assets/css/common.css" />
+
+  <title>系统设置 - 琥珀纪念馆</title>
+</head>
+
+<body>
+
+  <div class="admin-layout">
+
+    <!-- Sidebar -->
+    <aside class="admin-sidebar">
+
+      <div class="sidebar-brand">
+        <div class="brand-icon">P</div>
+        <div class="brand-text">
+          <h3>琥珀纪念馆</h3>
+          <p>Film Admin</p>
+        </div>
+      </div>
+
+      <nav class="sidebar-nav">
+
+        <a href="/admin/pages/dashboard/index.html" class="nav-item">
+          <i class="iconfont icon-shouye"></i>
+          <span>控制台</span>
+        </a>
+
+        <a href="/admin/pages/films/index.html" class="nav-item">
+          <i class="iconfont icon-16"></i>
+          <span>影片管理</span>
+        </a>
+
+        <a href="/admin/pages/settings/index.html" class="nav-item active">
+          <i class="iconfont icon-shezhi"></i>
+          <span>系统设置</span>
+        </a>
+
+      </nav>
+    </aside>
+
+    <!-- Main -->
+    <main class="admin-main">
+
+      <!-- Topbar -->
+      <header class="admin-topbar">
+
+        <div class="topbar-left">
+          <h1 class="page-title">系统设置</h1>
+          <p class="page-desc">首页展示与系统配置管理</p>
+        </div>
+
+        <div class="topbar-right">
+          <div class="admin-user">
+            <div class="user-avatar">A</div>
+            <span class="user-name">管理员</span>
+            <button class="btn-logout">退出</button>
+          </div>
+        </div>
+
+      </header>
+
+      <!-- Content -->
+      <section class="page-content">
+
+        <div class="row g-4">
+
+          <!-- LEFT -->
+          <div class="col-lg-8">
+
+            <div class="panel-card mb-4">
+
+              <div class="panel-toolbar">
+                <div class="panel-title">
+                  <h3>首页 Banner 设置</h3>
+                  <p>支持上传多张首页轮播图</p>
+                </div>
+              </div>
+
+              <div class="panel-body p-4">
+
+                <div class="row g-3">
+
+                  <div class="col-md-12">
+
+                    <label class="form-label">上传 Banner 图片</label>
+
+                    <input type="file" class="form-control" id="bannerFiles" multiple accept="image/*">
+
+                    <div class="form-text mt-2">
+                      支持多选上传
+                    </div>
+
+                  </div>
+
+                  <div class="col-md-12">
+
+                    <button class="btn btn-dark" id="btnSaveBanner">
+                      保存 Banner
+                    </button>
+
+                  </div>
+
+                </div>
+
+              </div>
+
+            </div>
+
+            <div class="panel-card mb-4">
+
+              <div class="panel-toolbar">
+                <div class="panel-title">
+                  <h3>首页与分类设置</h3>
+                </div>
+              </div>
+
+              <div class="panel-body p-4">
+
+                <div class="row g-4">
+
+                  <div class="col-md-6">
+
+                    <label class="form-label">首页展示数量</label>
+                    <input type="number" class="form-control mb-3" id="homeLimit">
+
+                    <label class="form-label">影片库每页数量</label>
+                    <input type="number" class="form-control" id="pageLimit">
+
+                  </div>
+
+                  <div class="col-md-6">
+
+                    <label class="form-label">分类配置</label>
+
+                    <div id="categoryBox"></div>
+
+                    <button type="button" class="btn btn-outline-dark btn-sm mt-2" id="addCategory">
+                      + 添加一级分类
+                    </button>
+
+                  </div>
+
+                </div>
+
+                <div class="d-flex justify-content-end mt-4">
+
+                  <button class="btn btn-dark px-4" id="btnSaveSettings">
+                    保存设置
+                  </button>
+
+                </div>
+
+              </div>
+
+            </div>
+
+          </div>
+
+          <!-- RIGHT -->
+          <div class="col-lg-4">
+
+            <div class="panel-card mb-4">
+
+              <div class="panel-toolbar">
+                <div class="panel-title">
+                  <h3>系统状态</h3>
+                </div>
+              </div>
+
+              <div class="panel-body p-4">
+
+                <ul class="setting-info-list">
+
+                  <li class="setting-info-item">
+                    <span>版本</span>
+                    <strong>v1.0.0</strong>
+                  </li>
+
+                  <li class="setting-info-item">
+                    <span>状态</span>
+                    <span class="badge bg-success">运行正常</span>
+                  </li>
+
+                  <li class="setting-info-item">
+                    <span>更新时间</span>
+                    <strong id="lastUpdate">2026-05-13</strong>
+                  </li>
+
+                </ul>
+
+              </div>
+
+            </div>
+
+            <div class="panel-card">
+
+              <div class="panel-toolbar">
+                <div class="panel-title">
+                  <h3>账户设置</h3>
+                </div>
+              </div>
+
+              <div class="panel-body p-4">
+
+                <input class="form-control mb-2" id="adminUsername" placeholder="账号">
+                <input class="form-control mb-2" id="adminPassword" type="password" placeholder="新密码"
+                  autocomplete="new-password">
+                <input class="form-control mb-3" id="adminRePassword" type="password" placeholder="确认密码">
+
+                <button class="btn btn-dark w-100" id="btnUpdateAccount">
+                  更新账户
+                </button>
+
+              </div>
+
+            </div>
+
+          </div>
+
+        </div>
+
+      </section>
+
+    </main>
+
+  </div>
+
+  <div class="alert info-box"></div>
+
+  <script src="/lib/bootstrap/bootstrap.min.js"></script>
+  <script src="/lib/axios/axios.min.js"></script>
+  <script src="/lib/alert.js"></script>
+
+  <script src="/admin/utils/auth.js"></script>
+  <script src="/admin/utils/request.js"></script>
+  <script src="/admin/utils/common.js"></script>
+
+  <script src="/admin/assets/js/settings.js"></script>
+
+</body>
+
+</html>

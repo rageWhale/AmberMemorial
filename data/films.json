@@ -1,0 +1,483 @@
+[
+  {
+    "id": "f1778574574620",
+    "title": "蝙蝠侠：黑暗骑士 The Dark Knight",
+    "modelName": "克里斯蒂安·贝尔 / 希斯·莱杰 / 艾伦·艾克哈特",
+    "type": "电影",
+    "tags": [
+      "剧情",
+      "动作",
+      "科幻",
+      "犯罪"
+    ],
+    "desc": "暂无",
+    "createTime": "2026-05-12",
+    "isRecommend": true,
+    "assets": {
+      "cover": {
+        "url": "/storage/films/f1778574574620/cover-1778574574635-657216140.webp",
+        "size": 19888
+      },
+      "videos": [
+        {
+          "url": "/storage/films/f1778574574620/video-1778574574636-507722214.mp4",
+          "size": 19372652
+        }
+      ],
+      "stills": [
+        {
+          "url": "/storage/films/f1778574574620/stills-1778574574730-382802162.webp",
+          "size": 117052
+        },
+        {
+          "url": "/storage/films/f1778574574620/stills-1778574574770-985115303.webp",
+          "size": 33448
+        },
+        {
+          "url": "/storage/films/f1778574574620/stills-1778574574771-112211526.webp",
+          "size": 68850
+        },
+        {
+          "url": "/storage/films/f1778574574620/stills-1778574574772-340576019.webp",
+          "size": 44142
+        },
+        {
+          "url": "/storage/films/f1778574574620/stills-1778574574772-595581034.webp",
+          "size": 97550
+        }
+      ]
+    }
+  },
+  {
+    "id": "f1778574401699",
+    "title": "指环王3：王者无敌 The Lord of the Rings: The Return of the King",
+    "modelName": "伊利亚·伍德 / 西恩·奥斯汀 / 维果·莫腾森",
+    "type": "电影",
+    "tags": [
+      "剧情",
+      "动作",
+      "奇幻",
+      "冒险"
+    ],
+    "desc": "",
+    "createTime": "2026-05-12",
+    "isRecommend": true,
+    "assets": {
+      "cover": {
+        "url": "/storage/films/f1778574401699/cover-1778574401709-189333455.webp",
+        "size": 23910
+      },
+      "videos": [
+        {
+          "url": "/storage/films/f1778574401699/video-1778574401710-922305278.mp4",
+          "size": 24586747
+        }
+      ],
+      "stills": [
+        {
+          "url": "/storage/films/f1778574401699/stills-1778574401820-542290702.webp",
+          "size": 20166
+        },
+        {
+          "url": "/storage/films/f1778574401699/stills-1778574401857-775819659.webp",
+          "size": 139374
+        },
+        {
+          "url": "/storage/films/f1778574401699/stills-1778574401858-562274070.webp",
+          "size": 66048
+        },
+        {
+          "url": "/storage/films/f1778574401699/stills-1778574401859-713176608.webp",
+          "size": 45382
+        }
+      ]
+    }
+  },
+  {
+    "id": "f1778574274773",
+    "title": "末代皇帝 The Last Emperor",
+    "modelName": "尊龙 / 陈冲 / 邬君梅",
+    "type": "电影",
+    "tags": [
+      "剧情",
+      "传记",
+      "历史"
+    ],
+    "desc": "",
+    "createTime": "2026-05-12",
+    "isRecommend": true,
+    "assets": {
+      "cover": {
+        "url": "/storage/films/f1778574274773/cover-1778574274788-561343628.webp",
+        "size": 17428
+      },
+      "videos": [
+        {
+          "url": "/storage/films/f1778574274773/video-1778574274789-678844785.mp4",
+          "size": 23980563
+        }
+      ],
+      "stills": [
+        {
+          "url": "/storage/films/f1778574274773/stills-1778574274854-242799414.webp",
+          "size": 239444
+        },
+        {
+          "url": "/storage/films/f1778574274773/stills-1778574274893-371308303.webp",
+          "size": 30082
+        },
+        {
+          "url": "/storage/films/f1778574274773/stills-1778574274894-635613294.webp",
+          "size": 69864
+        },
+        {
+          "url": "/storage/films/f1778574274773/stills-1778574274895-693703091.webp",
+          "size": 28628
+        }
+      ]
+    }
+  },
+  {
+    "id": "f1778574113493",
+    "title": "教父 The Godfather",
+    "modelName": "马龙·白兰度 / 阿尔·帕西诺 / 詹姆斯·肯恩",
+    "type": "电影",
+    "tags": [
+      "剧情",
+      "犯罪"
+    ],
+    "desc": "",
+    "createTime": "2026-05-12",
+    "isRecommend": true,
+    "assets": {
+      "cover": {
+        "url": "/storage/films/f1778574113493/cover-1778574113507-105802077.webp",
+        "size": 11238
+      },
+      "videos": [
+        {
+          "url": "/storage/films/f1778574113493/video-1778574113508-585536980.mp4",
+          "size": 29826900
+        }
+      ],
+      "stills": [
+        {
+          "url": "/storage/films/f1778574113493/stills-1778574113616-332463844.webp",
+          "size": 57172
+        },
+        {
+          "url": "/storage/films/f1778574113493/stills-1778574113618-935127996.webp",
+          "size": 70870
+        },
+        {
+          "url": "/storage/films/f1778574113493/stills-1778574113619-453774548.webp",
+          "size": 95086
+        },
+        {
+          "url": "/storage/films/f1778574113493/stills-1778574113620-759997410.webp",
+          "size": 37210
+        },
+        {
+          "url": "/storage/films/f1778574113493/stills-1778574113621-909430905.webp",
+          "size": 36664
+        }
+      ]
+    }
+  },
+  {
+    "id": "f1778573388661",
+    "title": "海上钢琴师 La leggenda del pianista sull'oceano",
+    "modelName": "蒂姆·罗斯 / 普路特·泰勒·文斯 / 比尔·努恩",
+    "type": "电影",
+    "tags": [
+      "剧情",
+      "音乐"
+    ],
+    "desc": "",
+    "createTime": "2026-05-12",
+    "isRecommend": true,
+    "assets": {
+      "cover": {
+        "url": "/storage/films/f1778573388661/cover-1778573388678-681475004.webp",
+        "size": 8548
+      },
+      "videos": [
+        {
+          "url": "/storage/films/f1778573388661/video-1778573388678-977663701.mp4",
+          "size": 33122521
+        }
+      ],
+      "stills": [
+        {
+          "url": "/storage/films/f1778573388661/stills-1778573388806-562336547.webp",
+          "size": 82982
+        },
+        {
+          "url": "/storage/films/f1778573388661/stills-1778573388829-254567886.webp",
+          "size": 53734
+        },
+        {
+          "url": "/storage/films/f1778573388661/stills-1778573388830-593602699.webp",
+          "size": 33634
+        },
+        {
+          "url": "/storage/films/f1778573388661/stills-1778573388830-507723730.webp",
+          "size": 34622
+        },
+        {
+          "url": "/storage/films/f1778573388661/stills-1778573388831-737977823.webp",
+          "size": 84732
+        }
+      ]
+    }
+  },
+  {
+    "id": "f1778573234461",
+    "title": "星际穿越 Interstellar",
+    "modelName": "马修·麦康纳 / 安妮·海瑟薇 / 杰西卡·查斯坦",
+    "type": "电影",
+    "tags": [
+      "剧情",
+      "科幻",
+      "冒险"
+    ],
+    "desc": "近未来的地球黄沙遍野...",
+    "createTime": "2026-05-12",
+    "isRecommend": true,
+    "assets": {
+      "cover": {
+        "url": "/storage/films/f1778573234461/cover-1778573234476-150906259.webp",
+        "size": 19624
+      },
+      "videos": [
+        {
+          "url": "/storage/films/f1778573234461/video-1778573234477-656915205.mp4",
+          "size": 34888391
+        }
+      ],
+      "stills": [
+        {
+          "url": "/storage/films/f1778573234461/stills-1778573234632-458150504.webp",
+          "size": 53940
+        },
+        {
+          "url": "/storage/films/f1778573234461/stills-1778573234633-631804048.webp",
+          "size": 72546
+        },
+        {
+          "url": "/storage/films/f1778573234461/stills-1778573234634-616305981.webp",
+          "size": 53406
+        },
+        {
+          "url": "/storage/films/f1778573234461/stills-1778573234635-588549693.webp",
+          "size": 101340
+        },
+        {
+          "url": "/storage/films/f1778573234461/stills-1778573234636-859880548.webp",
+          "size": 67940
+        },
+        {
+          "url": "/storage/films/f1778573234461/stills-1778573234636-870565484.webp",
+          "size": 21040
+        }
+      ]
+    }
+  },
+  {
+    "id": "f1778573060061",
+    "title": "盗梦空间 Inception",
+    "modelName": "莱昂纳多·迪卡普里奥 / 约瑟夫·高登-莱维特 / 艾利奥特·佩吉",
+    "type": "电影",
+    "tags": [
+      "剧情",
+      "科幻",
+      "悬疑",
+      "冒险"
+    ],
+    "desc": "道姆·柯布...",
+    "createTime": "2026-05-12",
+    "isRecommend": true,
+    "assets": {
+      "cover": {
+        "url": "/storage/films/f1778573060061/cover-1778573060075-188886972.webp",
+        "size": 28500
+      },
+      "videos": [
+        {
+          "url": "/storage/films/f1778573060061/video-1778573060077-485733355.mp4",
+          "size": 23606928
+        }
+      ],
+      "stills": [
+        {
+          "url": "/storage/films/f1778573060061/stills-1778573060219-662670123.webp",
+          "size": 116868
+        },
+        {
+          "url": "/storage/films/f1778573060061/stills-1778573060237-107767559.webp",
+          "size": 42672
+        },
+        {
+          "url": "/storage/films/f1778573060061/stills-1778573060237-49099534.webp",
+          "size": 38248
+        },
+        {
+          "url": "/storage/films/f1778573060061/stills-1778573060238-993724574.webp",
+          "size": 80830
+        },
+        {
+          "url": "/storage/films/f1778573060061/stills-1778573060238-665846866.webp",
+          "size": 72540
+        }
+      ]
+    }
+  },
+  {
+    "id": "f1778572866005",
+    "title": "这个杀手不太冷 Léon",
+    "modelName": "让·雷诺 / 娜塔莉·波特曼 / 加里·奥德曼",
+    "type": "电影",
+    "tags": [
+      "剧情",
+      "动作",
+      "犯罪"
+    ],
+    "desc": "里昂...",
+    "createTime": "2026-05-12",
+    "isRecommend": true,
+    "assets": {
+      "cover": {
+        "url": "/storage/films/f1778572866005/cover-1778572866018-978818634.webp",
+        "size": 25402
+      },
+      "videos": [
+        {
+          "url": "/storage/films/f1778572866005/video-1778572866019-230733323.mp4",
+          "size": 49561445
+        }
+      ],
+      "stills": [
+        {
+          "url": "/storage/films/f1778572866005/stills-1778572866207-114031656.webp",
+          "size": 45348
+        },
+        {
+          "url": "/storage/films/f1778572866005/stills-1778572866207-492346209.webp",
+          "size": 65984
+        },
+        {
+          "url": "/storage/films/f1778572866005/stills-1778572866208-292634626.webp",
+          "size": 73928
+        },
+        {
+          "url": "/storage/films/f1778572866005/stills-1778572866209-970347142.webp",
+          "size": 64366
+        },
+        {
+          "url": "/storage/films/f1778572866005/stills-1778572866211-39920654.webp",
+          "size": 57430
+        },
+        {
+          "url": "/storage/films/f1778572866005/stills-1778572866212-975852972.webp",
+          "size": 91688
+        }
+      ]
+    }
+  },
+  {
+    "id": "f1778572690525",
+    "title": "控方证人 Witness for the Prosecution",
+    "modelName": "泰隆·鲍华 / 玛琳·黛德丽 / 查尔斯·劳顿",
+    "type": "电影",
+    "tags": [
+      "剧情",
+      "犯罪",
+      "悬疑",
+      "惊悚"
+    ],
+    "desc": "伦敦著名刑案辩护律师韦菲爵士...",
+    "createTime": "2026-05-12",
+    "isRecommend": true,
+    "assets": {
+      "cover": {
+        "url": "/storage/films/f1778572690525/cover-1778572690541-330479874.webp",
+        "size": 21436
+      },
+      "videos": [
+        {
+          "url": "/storage/films/f1778572690525/video-1778572690541-906214358.mp4",
+          "size": 67184724
+        }
+      ],
+      "stills": [
+        {
+          "url": "/storage/films/f1778572690525/stills-1778572690818-787318883.webp",
+          "size": 32652
+        },
+        {
+          "url": "/storage/films/f1778572690525/stills-1778572690819-182819128.webp",
+          "size": 23594
+        },
+        {
+          "url": "/storage/films/f1778572690525/stills-1778572690820-229425653.webp",
+          "size": 48192
+        },
+        {
+          "url": "/storage/films/f1778572690525/stills-1778572690823-547251653.webp",
+          "size": 41616
+        },
+        {
+          "url": "/storage/films/f1778572690525/stills-1778572690823-641083726.webp",
+          "size": 72168
+        }
+      ]
+    }
+  },
+  {
+    "id": "f1778572242493",
+    "title": "肖申克的救赎 The Shawshank Redemption",
+    "modelName": "蒂姆·罗宾斯 / 摩根·弗里曼 / 鲍勃·冈顿",
+    "type": "电影",
+    "tags": [
+      "犯罪",
+      "剧情"
+    ],
+    "desc": "一场谋杀案使银行家安迪...",
+    "createTime": "2026-05-12",
+    "isRecommend": true,
+    "assets": {
+      "cover": {
+        "url": "/storage/films/f1778572242493/cover-1778572242508-664028461.webp",
+        "size": 21510
+      },
+      "videos": [
+        {
+          "url": "/storage/films/f1778572242493/video-1778572242509-559899955.mp4",
+          "size": 20888278
+        }
+      ],
+      "stills": [
+        {
+          "url": "/storage/films/f1778572242493/stills-1778572242563-909257985.webp",
+          "size": 40334
+        },
+        {
+          "url": "/storage/films/f1778572242493/stills-1778572242563-869484868.webp",
+          "size": 56884
+        },
+        {
+          "url": "/storage/films/f1778572242493/stills-1778572242600-634123990.webp",
+          "size": 53848
+        },
+        {
+          "url": "/storage/films/f1778572242493/stills-1778572242602-990603984.webp",
+          "size": 51280
+        },
+        {
+          "url": "/storage/films/f1778572242493/stills-1778572242602-715635527.webp",
+          "size": 125544
+        }
+      ]
+    }
+  }
+]

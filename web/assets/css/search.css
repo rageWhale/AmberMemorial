@@ -1,0 +1,154 @@
+/* ==========================================================================
+   搜索结果页 专属样式
+   ========================================================================== */
+
+/* 1. 布局基础*/
+.warpper {
+  width: 80%;
+  margin: 0 auto;
+}
+
+/* 3. 统计栏样式 */
+.filter-bar {
+  margin-bottom: 30px;
+  margin-top: 30px;
+  border-bottom: 1px solid #eee;
+  padding-bottom: 15px;
+}
+
+.tab-list {
+  display: flex;
+  list-style: none;
+}
+
+.tab-list li a {
+  font-size: 18px;
+  color: #333;
+  font-weight: bold;
+  text-decoration: none;
+}
+
+.tab-list li a strong {
+  color: #888885;
+  /* 琥珀金 */
+  margin: 0 5px;
+}
+
+/* 4. 影片列表网格 (核心渲染区域) */
+.film-list {
+  display: grid;
+  /* 自动填充列，每列最小 220px */
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 30px;
+  padding-bottom: 50px;
+}
+
+/* 5. 影片卡片样式 */
+.film-list .card {
+  background: #fff;
+  border-radius: 8px;
+  overflow: hidden;
+  transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+  position: relative;
+}
+
+.film-list .card:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 15px 30px rgba(0, 0, 0, 0.15);
+}
+
+.film-list .card .pic {
+  position: relative;
+  width: 100%;
+  /* 保持海报 2:3 比例 */
+  aspect-ratio: 2 / 3;
+  overflow: hidden;
+  background-color: #f0f0f0;
+}
+
+.film-list .card .pic img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.5s ease;
+}
+
+.film-list .card:hover .pic img {
+  transform: scale(1.08);
+}
+
+/* 类型标签 (如：电影) */
+.film-list .card .tag {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  background: whitesmoke;
+  color: #000;
+  padding: 4px 10px;
+  font-size: 12px;
+  border-radius: 4px;
+  font-weight: bold;
+  z-index: 1;
+}
+
+/* 标题区域 */
+.film-list .card .info {
+  padding: 15px;
+}
+
+.film-list .card .title {
+  font-size: 16px;
+  color: #333;
+  font-weight: 600;
+  line-height: 1.4;
+  height: 44px;
+  /* 限制高度，支持两行文字 */
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  text-align: center;
+  transition: color 0.3s;
+}
+
+.film-list .card:hover .title {
+  color: lightcoral;
+}
+
+/* 6. 空状态 (搜不到结果时) */
+.no-results {
+  grid-column: 1 / -1;
+  text-align: center;
+  padding: 100px 0;
+  color: #999;
+}
+
+.no-results .iconfont {
+  font-size: 60px;
+  color: #eee;
+  margin-bottom: 20px;
+}
+
+
+/* 8. 响应式适配 */
+@media (max-width: 1200px) {
+  .warpper {
+    width: 95%;
+  }
+}
+
+@media (max-width: 768px) {
+  .film-list {
+    grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+    gap: 15px;
+  }
+
+  .library-banner {
+    height: 200px;
+  }
+
+  .banner-content h1 {
+    font-size: 28px;
+  }
+}
